@@ -27,7 +27,6 @@ def show_attempts_number_and_hidden_word(hidden_word,max_tries):
 
 
 
-
 def is_user_input_valid(user_input):
     if not user_input.isalpha() or len(user_input) != 1 or not user_input.isascii() :
         print('error enter only one an English letter')
@@ -40,14 +39,16 @@ def is_user_already_guess(user_guess,letters_already_choose:list):
         return False
     return True
 
-def manage_user_input(letters_already_choose:list):
+def manage_user_input(guessed_words:list):
     while True:
          user_guess = input('guess a letter:  ')
          if not is_user_input_valid(user_guess):
              continue
-         elif not is_user_already_guess(user_guess,letters_already_choose):
+         elif not is_user_already_guess(user_guess,guessed_words):
              continue
+         guessed_words.append(user_guess)
          return user_guess.lower()
+
 
 
 def check_if_guess_correct(chosen_word,user_gusess):
@@ -97,6 +98,7 @@ def main():
     while max_tries != 0 and not win_flag :
                show_attempts_number_and_hidden_word(word_status,max_tries)
                user_guess = manage_user_input(guessed_words)
+
                if check_if_guess_correct(chosen_word,user_guess):
                    word_status_update(chosen_word,word_status,user_guess)
                    print_for_good_shot()
