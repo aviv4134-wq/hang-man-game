@@ -1,11 +1,7 @@
-
-
-
-
-
 LIST_OF_WORDS = [
     "apple", "banana", "orange", "grape", "melon",
     ]
+
 def choose_a_word(list_of_words):
     import random
     word = random.choice(list_of_words)
@@ -23,7 +19,6 @@ def show_attempts_number_and_hidden_word(hidden_word,max_tries):
     hidden_word = ''.join(hidden_word)
     print(f'you have {max_tries} attempts ')
     print(hidden_word)
-
 
 
 
@@ -74,6 +69,7 @@ def check_results(max_tries):
     if max_tries == 0:
         return False
     return True
+
 def ending_message(result_game,chosen_word):
     if result_game:
         print(f'You win\nThe word is {chosen_word}')
@@ -87,7 +83,7 @@ def ending_message(result_game,chosen_word):
 
 
 def main():
-    print('Welcome to Hangman')
+    print('Welcome to Hangman Game')
     chosen_word = choose_a_word(LIST_OF_WORDS)
     word_status = hide_the_word(chosen_word)
     max_tries = count_of_gusses(chosen_word)
@@ -98,22 +94,22 @@ def main():
     while max_tries != 0 and not win_flag :
                show_attempts_number_and_hidden_word(word_status,max_tries)
                user_guess = manage_user_input(guessed_words)
-
                if check_if_guess_correct(chosen_word,user_guess):
                    word_status_update(chosen_word,word_status,user_guess)
                    print_for_good_shot()
                    if check_if_user_win(word_status):
                        win_flag = True
                else:
-                   max_tries -= 1
-                   print('not in the word\n')
+                    max_tries -= 1
+                    print('not in the word\n')
     result_game = check_results(max_tries)
     ending_message(result_game, chosen_word)
 
 
-print('the end')
 
 
 
 
 main()
+
+print('the end')
